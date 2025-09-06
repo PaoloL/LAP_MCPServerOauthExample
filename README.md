@@ -13,6 +13,6 @@ uv add "mcp[cli]" httpx
 touch weather.py
 
 
-Set Google Oauth Platform, Web App
+Set Google Oauth Platform, Desktop App
 
 uv add bedrock_agentcore

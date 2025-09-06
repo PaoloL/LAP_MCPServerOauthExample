@@ -11,6 +11,33 @@ def print_agent_capabilities(agent_card):
     print("Agent Skills:")
     for skill in agent_card.skills:
         print(f"  - {skill.name}: {skill.description}")
+
+def send_text_message():
+    message_payload = "Hello World"
+
+    message = Message(
+        kind="message",
+        role=Role.user,
+        parts=[Part(root=TextPart(kind="text", text=message_payload))],
+        message_id=uuid4().hex
+    )
+    return message
+
+def send_data_message():
+    message_payload = {
+        "action": "get_events",
+        "start_date": "2025-06-01",
+        "end_date": "2025-06-30",
+        "message": "Can you get me events from January to June 2025?"
+    }
+    
+    message = Message(
+        kind="message",
+        role=Role.user,
+        parts = [Part(root=DataPart(data=message_payload))],
+        message_id=uuid4().hex
+    )
+    return message
     
 async def start_connection():
 
@@ -27,34 +54,7 @@ async def start_connection():
     client_factory = ClientFactory(client_config)
     client = client_factory.create(server_agent_card)
     
-    # Example Text
-    message_payload = "Hello World"
-
-    message = Message(
-        kind="message",
-        role=Role.user,
-        parts=[Part(root=TextPart(kind="text", text=message_payload))],
-        message_id=uuid4().hex
-    )
-
-    async for update in client.send_message(message):
-        print(update)
-
-    # Example Data
-    message_payload = {
-        "action": "get_events",
-        "start_date": "2025-06-01",
-        "end_date": "2025-06-30",
-        "message": "Can you get me events from January to June 2025?"
-    }
-    
-    message = Message(
-        kind="message",
-        role=Role.user,
-        parts = [Part(root=DataPart(data=message_payload))],
-        message_id=uuid4().hex
-    )
-
+    message = send_text_message()
     async for update in client.send_message(message):
         print(update)
 

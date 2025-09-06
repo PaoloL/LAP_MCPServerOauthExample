@@ -8,8 +8,8 @@ SCOPES = ['https://www.googleapis.com/auth/calendar.readonly']
 def get_credentials():
     """Get valid user credentials from storage or run OAuth flow."""
     creds = None
-    token_path = '../secrets/token.json'
-    client_secret_path = '../secrets/client_secret.json'
+    token_path = 'secrets/token.json'
+    client_secret_path = 'secrets/client_secret.json'
     
     if os.path.exists(token_path):
         creds = Credentials.from_authorized_user_file(token_path, SCOPES)
